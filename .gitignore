@@ -1,0 +1,5 @@
+__pycache__/
+*.tmp
+data/sync.log
+data/raw_pages.prev.json
+data/hidden.json

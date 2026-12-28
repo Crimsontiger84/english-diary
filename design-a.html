@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>English Diary · A 대시보드</title><link rel="stylesheet" href="shared/base.css">
+<style>
+:root{--sans:Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;--bg:#f6f8fa;--ink:#101a2b;--sub:#56637a;--line:#dfe5ec;--card:#fff;--blue:#1652c9;--deep:#0c2f7d;--soft:#e9f0ff;--mint:#8cf0d0;--code:#eef2f7;--focus:#1652c9}
+.wrap{max-width:1280px;margin:auto;padding:0 max(16px,2.5vw)}
+.home{display:inline-flex;align-items:center;min-height:44px;margin:10px 0 6px;padding:0 16px;border:1px solid #c5cfdb;border-radius:99px;background:#fff;font-size:14px;font-weight:700;text-decoration:none}
+header{background:#fff;border-block:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;padding-block:14px}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+h1{font-size:20px;line-height:1.25;font-weight:800}header p{font-size:14px;color:var(--sub)}
+main.wrap{padding-block:28px 72px;display:grid;gap:24px}
+.row{display:grid;grid-template-columns:7fr 5fr;gap:24px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.hero{background:linear-gradient(135deg,#1c60e0,var(--deep));color:#fff;border:0;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:32px}
+.hero .top{display:flex;justify-content:space-between;gap:24px;align-items:center}
+.hero h2{font-size:clamp(26px,3vw,36px);line-height:1.2;font-weight:800;margin-bottom:12px}.hero p{color:#d5e2ff;max-width:30em}
+.ring{position:relative;width:132px;flex:none}.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:13px;color:#d5e2ff}.ring b{font-size:26px;color:#fff;line-height:1.1}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}.months span{text-align:center;font-size:13px;color:#d5e2ff}.months span::before{content:"";display:block;height:10px;border-radius:9px;background:#ffffff2e;margin-bottom:6px}.months .on::before{background:var(--mint)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}.stats .box{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:20px}
+.stats h3{font-size:14px;color:var(--sub);font-weight:600}.stats b{font-size:28px;line-height:1.15;font-weight:800;display:block}.stats p{font-size:13px;color:var(--sub);margin-top:4px}
+h2.t{font-size:17px;font-weight:800}.t+p{font-size:14px;color:var(--sub)}
+.chart{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;height:190px;margin-top:22px}
+.chart button{all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:13px;color:var(--sub);border-radius:8px}
+.chart button:focus-visible{outline:3px solid var(--focus)}
+.chart b{color:var(--blue)}.chart i{display:block;width:min(28px,80%);background:var(--blue);border-radius:6px 6px 0 0}.chart button[aria-pressed=true] i{background:var(--deep)}.chart button:disabled{cursor:default;opacity:1;color:#8a96a8}
+.wd{display:grid;gap:13px;margin-top:20px}.wd div{display:grid;grid-template-columns:3.4em 1fr 3em;align-items:center;gap:10px;font-size:14px}.wd i{height:9px;border-radius:9px;background:linear-gradient(90deg,var(--blue) var(--w),#e8edf3 0)}.wd span:last-child{text-align:right;color:var(--sub)}
+.bar{padding:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-radius:18px}
+#months{display:flex;flex-wrap:wrap;gap:4px}
+#months button,.view button{min-height:44px;border:0;background:none;border-radius:11px;padding:0 13px;font-size:14px;font-weight:600;color:var(--sub)}
+#months i{font-style:normal;font-size:13px;opacity:.75}#months button[aria-pressed=true]{background:var(--ink);color:#fff}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 420px;justify-content:flex-end}
+.ctl input,.ctl select{min-height:44px;border:1px solid #c5cfdb;border-radius:11px;background:#fff;padding:0 12px;font-size:16px}.ctl input{flex:1 1 180px;max-width:320px}
+.view{display:flex;background:#edf1f6;border-radius:12px}.view button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #10203022}
+.sum{font-size:14px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{display:flex;flex-direction:column;gap:14px;transition:.18s}.card:hover{transform:translateY(-3px);box-shadow:0 14px 28px -12px #10305040;border-color:#b9c8dd}
+.card .h{display:flex;gap:12px;align-items:center}.card .e{font-size:26px;line-height:1}.card h3{font-size:17px;line-height:1.3;font-weight:800}.card time{font-size:13px;color:var(--sub)}
+.w{background:var(--soft);border-radius:14px;padding:13px 15px}.w b{font-size:18px;color:var(--blue);line-height:1.3;display:block}.w span{font-size:14px;color:#33415a}
+dl div+div{margin-top:10px}dt{font-size:13px;font-weight:700;color:var(--sub)}dd{font-size:15px;line-height:1.5}
+mark{background:#d3f7ea;border-radius:3px;padding:0 .1em}
+.box.tb{padding:0;overflow-x:auto}.tb table{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}.tb th{text-align:left;font-size:13px;color:var(--sub);background:#f3f6f9}.tb th,.tb td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}.tb tr:hover td{background:#f8fafd}.tb button{all:unset;cursor:pointer;font-weight:700;color:var(--blue)}.tb button:focus-visible{outline:3px solid var(--focus)}
+.empty{text-align:center;padding:56px;border:1px dashed #b9c5d3;border-radius:22px}.empty button{margin-top:14px;min-height:44px;border:0;border-radius:11px;background:var(--blue);color:#fff;padding:0 18px;font-weight:700}
+dialog{margin:auto;width:min(820px,calc(100vw - 24px));height:min(92dvh,980px);border-radius:24px;background:#fff}dialog::backdrop{background:#0b1730a8}
+.rh{display:flex;gap:14px;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}.rh .e{font-size:34px}.rh h2{font-size:23px;line-height:1.25;font-weight:800}.rh p{font-size:14px;color:var(--sub)}
+#rbody{padding:0}.in{padding:22px 24px 30px;display:grid;gap:20px}
+.key{background:var(--soft);border-radius:18px;padding:20px}.key>b{font-size:25px;color:var(--blue);line-height:1.25}.key>p{margin-bottom:14px}
+.sec h3{font-size:14px;font-weight:800;color:var(--sub);margin-bottom:8px}.sec .prose{border:1px solid var(--line);border-radius:16px;padding:16px 18px}.fix .prose{background:#effbf6;border-color:#bfe9d9}.me .prose{background:#f7f8fa}
+footer{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}footer div{display:flex;gap:8px;align-items:center}footer button,.x{min-height:44px;border:0;border-radius:11px;background:#edf1f6;padding:0 15px;font-weight:700;font-size:14px}#pos{font-size:14px;color:var(--sub);white-space:nowrap}
+@media(max-width:900px){.row{grid-template-columns:1fr}}
+@media(max-width:560px){.hero{padding:22px}.ring{width:96px}.ring b{font-size:21px}.box{padding:18px}.chart{gap:3px}.months span{font-size:0}#months{flex-wrap:nowrap;overflow-x:auto}#months button{flex:none}.ctl{justify-content:stretch}.ctl input{max-width:none}dialog{width:100vw;height:100dvh;border-radius:0}.in{padding:18px 16px 28px}.rh{padding:14px 16px}}
+</style></head><body>
+<div class="wrap"><a class="home" href="index.html">← 시안 목록</a></div>
+<header><div class="wrap"><div class="logo">Ed</div><div><h1>English Diary</h1><p id="sync"></p></div></div></header>
+<main class="wrap">
+<div class="row"><section class="box hero"><div class="top"><div><h2 id="hl"></h2><p>한국어로 떠올리고, 영어로 쓰고, 고쳐 쓴 기록입니다. 카드를 누르면 원문과 교정문, 오늘의 단어를 볼 수 있습니다.</p></div>
+<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="51" fill="none" stroke="#ffffff30" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="51" fill="none" stroke="#8cf0d0" stroke-width="10" stroke-linecap="round" pathLength="100" transform="rotate(-90 60 60)"/></svg><div><b id="mo"></b>일기 쓴 달</div></div></div><div class="months" id="strip"></div></section>
+<section class="stats" id="stats"></section></div>
+<div class="row"><section class="box"><h2 class="t">월별 일기 수</h2><p>막대를 누르면 그 달의 일기만 모아 봅니다.</p><div class="chart" id="chart"></div></section>
+<section class="box"><h2 class="t">요일별 일기 수</h2><p id="wdt"></p><div class="wd" id="wd"></div></section></div>
+<section class="box bar"><div id="months" role="group" aria-label="월 선택"></div><div class="ctl"><div class="view" role="group" aria-label="보기 방식"><button type="button" data-v="card">카드</button><button type="button" data-v="table">표</button></div><input id="q" type="search" placeholder="단어, 문장, 본문 검색" aria-label="검색"><select id="sort" aria-label="정렬"><option value="new">최신순</option><option value="old">오래된순</option><option value="word">단어순</option></select></div></section>
+<p class="sum" aria-live="polite">일기 <span id="count"></span></p><div id="list"></div>
+</main>
+<dialog id="reader" aria-label="일기 상세"><div id="rbody"></div><footer><div><button id="prev" type="button">이전</button><span id="pos"></span><button id="next" type="button">다음</button></div><button type="button" data-close>닫기</button></footer></dialog>
+<script src="data/diary.js"></script><script src="shared/core.js"></script><script>
+{const N=ENTRIES.length,on=byMonth.filter(Boolean).length,max=Math.max(...byMonth),best=byMonth.indexOf(max)+1,last=ENTRIES[0];let view='card';
+$('#sync').textContent=`노션 [2026] English Diary · 읽기 전용 · 마지막 수정 ${DIARY.synced}`;
+$('#hl').textContent=`2026년에 영어 일기 ${N}편을 썼습니다`;$('#mo').textContent=`${on}/12`;$('#arc').setAttribute('stroke-dasharray',`${on/12*100} 100`);
+$('#strip').innerHTML=byMonth.map((n,i)=>`<span class="${n?'on':''}">${i+1}월</span>`).join('');
+$('#stats').innerHTML=[['배운 표현',`${uniqWords}개`,'Daily word 기준, 중복 제외'],['쓴 달의 월평균',`${(N/on).toFixed(1)}편`,`${on}개월 기준`],['가장 많이 쓴 달',`${best}월`,`${max}편`],['최근 일기',`${last.m}월 ${last.d}일`,esc(last.title)]].map(([a,b,c])=>`<div class="box"><h3>${a}</h3><div><b>${b}</b><p>${c}</p></div></div>`).join('');
+$('#chart').innerHTML=byMonth.map((n,i)=>`<button type="button" ${n?`data-month="${i+1}"`:'disabled'} aria-label="${i+1}월 ${n}편"><b>${n||''}</b><i style="height:${n/max*130}px"></i>${i+1}월</button>`).join('');
+const wd=[1,2,3,4,5,6,0].map(d=>[d,ENTRIES.filter(e=>e.wd===d).length]).filter(x=>x[1]),wm=Math.max(...wd.map(x=>x[1]));
+$('#wdt').textContent=`${WD[wd.find(x=>x[1]===wm)[0]]}요일에 가장 많이 썼습니다.`;$('#wd').innerHTML=wd.map(([d,n])=>`<div><span>${WD[d]}요일</span><i style="--w:${n/wm*100}%"></i><span>${n}편</span></div>`).join('');
+const card=e=>`<article class="box card"><div class="h"><span class="e" aria-hidden="true">${esc(e.emoji)}</span><div><h3><button class="open" type="button" data-open="${e.id}">${esc(e.title)}</button></h3><time datetime="${e.date}">${day(e)}</time></div></div><div class="w"><b>${esc(e.word)}</b><span>${esc(e.mean)}</span></div><dl><div><dt>주요 표현</dt><dd>${e.exprh}</dd></div>${e.ex?`<div><dt>예문</dt><dd>${e.ex}</dd></div>`:''}</dl></article>`;
+const table=l=>`<div class="box tb"><table><thead><tr><th>날짜</th><th>제목</th><th>단어</th><th>주요 표현</th><th>예문</th></tr></thead><tbody>${l.map(e=>`<tr><td style="white-space:nowrap">${day(e)}</td><td><button type="button" data-open="${e.id}">${esc(e.title)}</button></td><td><b>${esc(e.word)}</b><br>${esc(e.mean)}</td><td>${e.exprh}</td><td>${e.ex}</td></tr>`).join('')}</tbody></table></div>`;
+$$('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+start({list:l=>view==='card'?`<div class="grid">${l.map(card).join('')}</div>`:table(l),after(){$$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view))},
+detail:e=>`<div class="rh"><span class="e" aria-hidden="true">${esc(e.emoji)}</span><div><h2>${esc(e.title)}</h2><p>${day(e)} · ${notion(e)}</p></div></div><div class="in"><section class="key"><b>${esc(e.word)}</b><p>${esc(e.mean)}</p><dl><div><dt>주요 표현</dt><dd>${e.exprh}</dd></div>${e.ex?`<div><dt>예문</dt><dd>${e.ex}</dd></div>`:''}</dl></section>${e.secs.map(s=>block(s)).join('')}</div>`})}
+</script></body></html>

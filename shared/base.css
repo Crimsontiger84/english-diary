@@ -1,0 +1,30 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css");
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;font:16px/1.6 var(--sans);background:var(--bg);color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,dl,dd,figure{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+mark{color:inherit}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.card{position:relative}
+.card .open{all:unset;cursor:pointer}
+.card .open::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.card .open:focus-visible::after{outline:3px solid var(--focus);outline-offset:2px}
+dialog{border:0;padding:0;color:var(--ink);max-width:none;max-height:none}
+dialog[open]{display:flex;flex-direction:column}
+#rbody{flex:1;overflow-y:auto;overscroll-behavior:contain}
+html:has(dialog[open]){overflow:hidden}
+.prose p{margin:0 0 .6em}.prose>:last-child,.prose li>:last-child{margin-bottom:0}
+.prose ul,.prose ol{margin:0 0 .8em;padding-left:1.25em}.prose li{margin-bottom:.45em}
+.prose blockquote{margin:.35em 0 .8em;padding-left:.9em;border-left:2px solid var(--line)}
+.prose code{font:inherit;background:var(--code);padding:.08em .35em;border-radius:4px}
+.prose h4{font-size:1em;margin:1em 0 .4em}
+.prose .scroll{overflow-x:auto}.prose table{border-collapse:collapse;font-size:.94em}.prose td{border:1px solid var(--line);padding:.45em .7em;vertical-align:top}
+.me .prose>ul,.fix .prose>ul,.natural .prose>ul{list-style:none;padding:0;margin:0}
+button:disabled{opacity:.35;cursor:default}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.prose li:last-child{margin-bottom:0}
+#rbody:focus-visible{outline:none}
