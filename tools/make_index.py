@@ -12,7 +12,7 @@ def r(a, b):
 
 
 r("<title>English Diary · B 단어 사전</title>", "<title>English Diary</title>")
-r('<a href="index.html">시안 목록</a>', '<a href="https://crimsontiger84.github.io/">← 브래드의 서가</a>')
+r('<a href="index.html">시안 목록</a>', '<a href="https://crimsontiger84.github.io/">← Brad\'s 서재</a>')
 r('노션 읽기 전용 · <span id="sync">', '노션 읽기 전용 · 마지막 동기화 <span id="sync">')
 r('<dl id="st"></dl></div>', '<dl id="st"></dl><div class="mb" id="mb" role="group" aria-label="월별 일기 수, 누르면 그 달만 보기"></div></div>')
 r('<select id="sort"', '<div class="view" role="group" aria-label="보기 방식"><button type="button" data-v="card">카드</button><button type="button" data-v="list">목록</button></div><select id="sort"')
